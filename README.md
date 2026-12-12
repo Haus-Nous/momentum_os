@@ -23,7 +23,7 @@ An offline-first **Personal Productivity Operating System** & **AI Co-Pilot** th
 
 ## Product Walkthrough & Visual Preview
 
-> **41-Second End-to-End Demo** (`1440×900`): Onboarding with Sparky the Cat → Cozy Marker Desk interaction → Live AI natural-language parsing → `Cmd+K` Command Palette → Classic Studio Kanban, 365-Day Habit Heatmap, Career & Academic Hubs.
+> **41-Second End-to-End Demo** (`1440×900`): All recorded inside the **Cozy Cat Marker Desk OS** — Sparky onboarding → Cozy Home Base desk interactions → Live AI Assistant parsing → Cozy Habits (Knitted Scarf & RPG Studio View) → Tasks (6-Column Kanban & Cozy Sheet) → Retro LCD Focus Sanctuary → Desk Overview Full Studio View.
 
 <video src="docs/assets/momentum-os-demo.mp4" controls muted playsinline width="100%"></video>
 
@@ -34,9 +34,11 @@ If the video player does not render in your viewer, **[watch or download `docs/a
 | ![Sparky the Cat Onboarding](docs/assets/cat-intro.png) | ![Cozy Marker Desk](docs/assets/cozy-desk.png) |
 | *Nudge or drag Sparky off the keyboard into his bed, jot down today's first commitment, and enter your workspace.* | *Interactive marker-drawn desk with windowsill life-area plants, corkboard pins, momentum/urgency dials, spiral pad, 50m LCD clock, and knitted habit yarn.* |
 
-### 3. Classic Studio & Mission Control (`PremiumDashboardView` / `NASAMissionControlView`)
+### 3. Inline Full Studio View inside Cozy Desk (`DeskModuleRoom`)
 
-![Classic Studio Dashboard](docs/assets/studio-dashboard.png)
+![Cozy Desk Full Studio View](docs/assets/studio-dashboard.png)
+
+*Switch any Cozy Desk room (`Overview`, `Tasks`, `Habits`, `Calendar`, `Focus`, `Notes`, `Charts`, `Goals`, `Awards`) between its tactile **Cozy Sheet** and **Full Studio View** right inside the marker desk frame—without leaving the Cozy Cat interface.*
 
 ---
 
@@ -49,21 +51,21 @@ Traditional to-do lists and productivity trackers treat work as flat, disconnect
 - Cloud-only tools lag offline and lock personal workflows behind slow round-trips.
 
 ### The Solution
-**Momentum OS** unifies execution, reflection, and career/academic telemetry inside **dual workspaces** backed by an offline-first hybrid sync engine:
-1. **Cozy Marker Desk (Low-Friction Flow)**: Start your day by moving **Sparky the Cat** off your keyboard, tending five windowsill plants (Career, Health, Academic, Finance, Creative), ticking items off a spiral notepad, and running 50-minute focus sprints with Web Audio brown noise.
-2. **Classic Studio / Mission Control (High-Density Command)**: Switch in one click (`Classic V2.5` ↔ `Cozy Desk`) to unlock 6-view task boards, a 365-day habit consistency heatmap, Recharts analytics, CGPA trajectory modeling, and a 6-stage internship pipeline.
+**Momentum OS** unifies execution, reflection, and career/academic telemetry inside an **offline-first Cozy Cat Marker Desk OS** with seamless depth on demand:
+1. **Cozy Marker Desk (Primary Experience)**: Start your day by moving **Sparky the Cat** off your keyboard, tending five windowsill plants (Career, Health, Academic, Finance, Creative), ticking items off a spiral notepad, knitting a habit scarf, and running 50-minute focus sprints with Web Audio brown noise.
+2. **Inline Full Studio View (High-Density Command)**: Inside every Cozy Desk module sheet (`DeskModuleRoom`), toggle **`Switch to Full Studio View`** in one click to reveal 6-view task boards, a 365-day habit consistency heatmap, Recharts analytics, CGPA trajectory modeling, and a 6-stage internship pipeline—while keeping the Cozy Desk header, XP bar, AI Assistant, and 12-icon tray intact (plus an optional `Classic V2.5` standalone sidebar mode if preferred).
 
 ---
 
 ## Core Features Breakdown
 
-### 1. Dual-Mode Interface
+### 1. Cozy Cat & Marker Desk Interface
 - **Interactive Onboarding (`CatKeyboardIntro`)**: Hand-drawn SVG desk scene where Sparky naps on your mechanical keyboard until nudged or dragged to his bed, unlocking the `"TODAY I WILL…"` paper pad.
-- **Cozy Marker Desk (`DeskHomeBaseView` & `DeskModuleRoom`)**:
+- **Cozy Home Base (`DeskHomeBaseView`)**:
   - **Windowsill Plant Health Indicators**: Five potted plants visually reflect `thriving`, `steady`, or `alert` status across **Career, Health, Academic, Finance, and Creative**.
   - **Corkboard Pins & Sparky AI Notes**: Live pinned deadlines, risk alerts, and conversational check-ins with Sparky.
-  - **Tactile Desk Instruments**: Analog-style **Momentum** & **Urgency** gauges, hanging wall calendar, LCD **50:00 Focus Clock**, knitted **Habit Scarf**, and a 12-icon room tray with built-in **Brown Noise Radio**.
-- **1-Click Studio Toggle**: Seamlessly switch between the cozy desk room and the dark-mode **Classic V2.5** sidebar workspace (`mission_control`, `dashboard`, `tasks`, `systems`, `habits`, `calendar`, `focus`, `notes`, `analytics`, `semester`, `career`, `goals`, `achievements`, `settings`).
+  - **Tactile Desk Instruments**: Analog-style **Momentum** & **Urgency** gauges, hanging wall calendar, spiral To-Do pad (`+10 XP` on completion), LCD **50:00 Focus Clock**, knitted **Habit Yarn**, and a bottom room tray with built-in **Brown Noise Radio**.
+- **Module Rooms (`DeskModuleRoom` — Cozy Sheet ↔ Full Studio View)**: Every room (`Overview`, `Tasks`, `Habits`, `Calendar`, `Focus`, `Notes`, `Charts`, `Goals`, `Awards`, `Settings`) opens in a tactile marker sheet and includes an inline **`Switch to Full Studio View`** toggle (plus an optional `Classic V2.5` standalone sidebar switcher).
 
 ### 2. AI Co-Pilot & Voice Capture (`/api/ai` & `/api/transcribe`)
 - **Natural-Language Command Parsing (`openai/gpt-oss-120b` via Groq SDK)**: Type or speak plain English (e.g., *"Remind me to submit AI Systems paper tomorrow at 9 am urgent"*) in `AIAssistantDrawer` or `QuickAddModal` to auto-extract structured tasks, goals, habits, assignments, hackathons, or internships with ISO date resolution.
@@ -97,8 +99,8 @@ Traditional to-do lists and productivity trackers treat work as flat, disconnect
 ```mermaid
 flowchart LR
     subgraph Client["Client Browser (Next.js 16 + React 19)"]
-        UI_Desk["Cozy Marker Desk\n(CatKeyboardIntro, DeskHomeBaseView, DeskModuleRoom)"]
-        UI_Studio["Classic Studio OS\n(MissionControl, 6-View Tasks, Habits, Academic, Career)"]
+        UI_Desk["Cozy Cat Marker Desk\n(CatKeyboardIntro, DeskHomeBaseView, DeskModuleRoom)"]
+        UI_Studio["Inline Full Studio & Classic V2.5\n(6-View Tasks, Habits Heatmap, Academic, Career)"]
         Store["Zustand State Engine\n(useMomentumStore & useAuthStore)"]
         Audio["Web Audio API\n(soundEngine & Brown Noise)"]
         Dexie[("Dexie.js IndexedDB\n(MomentumOS_IndexedDB_v2 + syncQueue)")]
