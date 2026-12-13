@@ -25,7 +25,7 @@ An offline-first **Personal Productivity Operating System** & **AI Co-Pilot** th
 
 > **41-Second End-to-End Demo** (`1440×900`): All recorded inside the **Cozy Cat Marker Desk OS** — Sparky onboarding → Cozy Home Base desk interactions → Live AI Assistant parsing → Cozy Habits (Knitted Scarf & RPG Studio View) → Tasks (6-Column Kanban & Cozy Sheet) → Retro LCD Focus Sanctuary → Desk Overview Full Studio View.
 
-<video src="docs/assets/momentum-os-demo.mp4" controls muted playsinline width="100%"></video>
+<video src="docs/assets/momentum-os-demo.mp4" controls playsinline width="100%"></video>
 
 If the video player does not render in your viewer, **[watch or download `docs/assets/momentum-os-demo.mp4`](docs/assets/momentum-os-demo.mp4)**.
 
