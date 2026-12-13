@@ -6,7 +6,7 @@
 
 An offline-first **Personal Productivity Operating System** & **AI Co-Pilot** that pairs a tactile, marker-drawn **Cozy Desk** (featuring Sparky the Cat) with a high-density **Studio Mission Control** for tasks, habits, academics, career pipelines, and deep focus.
 
-[![Watch Demo](https://img.shields.io/badge/Demo_Video-41s_Walkthrough-D85A2A?style=for-the-badge&logo=youtube&logoColor=white)](docs/assets/momentum-os-demo.mp4)
+[![Watch Demo](https://img.shields.io/badge/Demo_Video-56s_Walkthrough-D85A2A?style=for-the-badge&logo=youtube&logoColor=white)](docs/assets/momentum-os-demo.mp4)
 [![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FHaus-Nous%2Fmomentum_os)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
@@ -23,11 +23,11 @@ An offline-first **Personal Productivity Operating System** & **AI Co-Pilot** th
 
 ## Product Walkthrough & Visual Preview
 
-> **41-Second End-to-End Demo (with Voiceover)** (`1440×900`): Recorded inside the **Cozy Cat Marker Desk OS** — Sparky onboarding → Cozy Home Base desk interactions → Live AI Assistant parsing → Cozy Habits (Knitted Scarf & RPG Studio View) → Tasks (5-View Kanban & Cozy Sheet) → Retro LCD Focus Sanctuary → Desk Overview Full Studio View.
+> **56-Second End-to-End Demo (with Voiceover)** (`1440×900`): Recorded inside the **Cozy Cat Marker Desk OS** — Sparky onboarding → Cozy Home Base desk interactions → Live AI Assistant parsing → Cozy Habits (Knitted Scarf & RPG Studio View) → Tasks (5-View Kanban & Cozy Sheet) → Retro LCD Focus Sanctuary → Desk Overview Full Studio View.
 
-[![Watch 41s Momentum OS Demo Video](docs/assets/cozy-desk.png)](docs/assets/momentum-os-demo.mp4)
+[![Watch 56s Momentum OS Demo Video](docs/assets/cozy-desk.png)](docs/assets/momentum-os-demo.mp4)
 
-> **[Click here to watch or download `docs/assets/momentum-os-demo.mp4` (41s, 1440×900 with voiceover)](docs/assets/momentum-os-demo.mp4)**
+> **[Click here to watch or download `docs/assets/momentum-os-demo.mp4` (56s, 1440×900 with voiceover)](docs/assets/momentum-os-demo.mp4)**
 
 | 1. Sleeping Cat Onboarding (`CatKeyboardIntro`) | 2. Cozy Marker Desk (`DeskHomeBaseView`) |
 | :---: | :---: |
