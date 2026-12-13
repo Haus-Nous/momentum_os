@@ -24,7 +24,7 @@ export const DeskDialogs: React.FC<DeskDialogsProps> = ({
   onNavigate,
   onToast,
 }) => {
-  const { currentUser, signOut } = useAuthStore();
+  const { currentUser, logout } = useAuthStore();
   const {
     tasks,
     addTask,
@@ -579,7 +579,7 @@ export const DeskDialogs: React.FC<DeskDialogsProps> = ({
               <div className="grid grid-cols-2 gap-3 pt-2">
                 <button
                   onClick={() => {
-                    signOut();
+                    logout();
                     onClose();
                   }}
                   className="desk-rivet coral justify-center"

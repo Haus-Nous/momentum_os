@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Build Systems, Not Motivation. A production-grade Personal Productivity Operating System.",
   manifest: "/manifest.json",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/favicon.svg",
   },
 };
 

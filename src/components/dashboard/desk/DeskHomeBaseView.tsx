@@ -171,9 +171,17 @@ export const DeskHomeBaseView: React.FC<DeskHomeBaseViewProps> = ({
 
   // Habit Knitting Calculations
   const todayIso = new Date().toISOString().split('T')[0];
-  const habitsCompletedToday = habits.filter((h) => h.completedDates?.includes(todayIso) || (h as any).lastCompletedDate === todayIso).length;
+  const habitsCompletedToday = habits.filter(
+    (h) =>
+      h.completionHistory?.[todayIso] === 'completed' ||
+      (h as any).completedDates?.includes(todayIso) ||
+      (h as any).lastCompletedDate === todayIso
+  ).length;
   const totalHabitsCount = habits.length;
-  const totalHabitCheckins = habits.reduce((acc, h) => acc + (h.streak || h.completedDates?.length || 0), 0);
+  const totalHabitCheckins = habits.reduce(
+    (acc, h) => acc + (h.currentStreak || (h as any).streak || Object.keys(h.completionHistory || {}).length || 0),
+    0
+  );
 
   // Active interview / internship for corkboard
   const activeInterview = internships.find((i) => i.status === 'interview') || internships[0];
@@ -257,7 +265,7 @@ export const DeskHomeBaseView: React.FC<DeskHomeBaseViewProps> = ({
                 onClick={() => {
                   useMomentumStore.getState().setAIAssistantOpen(true);
                 }}
-                className="desk-stat-pill bg-[#ee7a5a] text-white hover:bg-[#ff8f71] cursor-pointer flex items-center gap-1.5"
+                className="desk-stat-pill coral hover:bg-[#ff8f71] cursor-pointer flex items-center gap-1.5"
                 title="Open Global AI Assistant (Voice & Chat)"
               >
                 <span>✨</span>

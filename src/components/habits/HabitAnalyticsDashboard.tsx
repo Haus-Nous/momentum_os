@@ -49,6 +49,11 @@ export const HabitAnalyticsDashboard: React.FC<HabitAnalyticsDashboardProps> = (
   });
 
   // 3. Category Distribution Pie Data
+  const categoryCounts: Record<string, number> = {};
+  habits.forEach((h) => {
+    const cat = h.category || 'custom';
+    categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
+  });
   const pieData = Object.entries(categoryCounts).map(([cat, count]) => ({
     name: cat.toUpperCase(),
     value: count,

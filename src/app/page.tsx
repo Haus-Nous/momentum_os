@@ -226,7 +226,7 @@ export default function Home() {
               onClick={() => {
                 useMomentumStore.getState().setAIAssistantOpen(true);
               }}
-              className="desk-stat-pill bg-[#ee7a5a] text-white hover:bg-[#ff8f71] cursor-pointer flex items-center gap-1.5"
+              className="desk-stat-pill coral hover:bg-[#ff8f71] cursor-pointer flex items-center gap-1.5"
               title="Open Global AI Assistant (Voice & Chat)"
             >
               <span>✨</span>

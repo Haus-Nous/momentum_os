@@ -23,11 +23,11 @@ An offline-first **Personal Productivity Operating System** & **AI Co-Pilot** th
 
 ## Product Walkthrough & Visual Preview
 
-> **41-Second End-to-End Demo** (`1440×900`): All recorded inside the **Cozy Cat Marker Desk OS** — Sparky onboarding → Cozy Home Base desk interactions → Live AI Assistant parsing → Cozy Habits (Knitted Scarf & RPG Studio View) → Tasks (6-Column Kanban & Cozy Sheet) → Retro LCD Focus Sanctuary → Desk Overview Full Studio View.
+> **41-Second End-to-End Demo (with Voiceover)** (`1440×900`): Recorded inside the **Cozy Cat Marker Desk OS** — Sparky onboarding → Cozy Home Base desk interactions → Live AI Assistant parsing → Cozy Habits (Knitted Scarf & RPG Studio View) → Tasks (5-View Kanban & Cozy Sheet) → Retro LCD Focus Sanctuary → Desk Overview Full Studio View.
 
-<video src="docs/assets/momentum-os-demo.mp4" controls playsinline width="100%"></video>
+[![Watch 41s Momentum OS Demo Video](docs/assets/cozy-desk.png)](docs/assets/momentum-os-demo.mp4)
 
-If the video player does not render in your viewer, **[watch or download `docs/assets/momentum-os-demo.mp4`](docs/assets/momentum-os-demo.mp4)**.
+> **[Click here to watch or download `docs/assets/momentum-os-demo.mp4` (41s, 1440×900 with voiceover)](docs/assets/momentum-os-demo.mp4)**
 
 | 1. Sleeping Cat Onboarding (`CatKeyboardIntro`) | 2. Cozy Marker Desk (`DeskHomeBaseView`) |
 | :---: | :---: |
@@ -53,7 +53,7 @@ Traditional to-do lists and productivity trackers treat work as flat, disconnect
 ### The Solution
 **Momentum OS** unifies execution, reflection, and career/academic telemetry inside an **offline-first Cozy Cat Marker Desk OS** with seamless depth on demand:
 1. **Cozy Marker Desk (Primary Experience)**: Start your day by moving **Sparky the Cat** off your keyboard, tending five windowsill plants (Career, Health, Academic, Finance, Creative), ticking items off a spiral notepad, knitting a habit scarf, and running 50-minute focus sprints with Web Audio brown noise.
-2. **Inline Full Studio View (High-Density Command)**: Inside every Cozy Desk module sheet (`DeskModuleRoom`), toggle **`Switch to Full Studio View`** in one click to reveal 6-view task boards, a 365-day habit consistency heatmap, Recharts analytics, CGPA trajectory modeling, and a 6-stage internship pipeline—while keeping the Cozy Desk header, XP bar, AI Assistant, and 12-icon tray intact (plus an optional `Classic V2.5` standalone sidebar mode if preferred).
+2. **Inline Full Studio View (High-Density Command)**: Inside every Cozy Desk module sheet (`DeskModuleRoom`), toggle **`Switch to Full Studio View`** in one click to reveal 5-view task boards, a 365-day habit consistency heatmap, Recharts analytics, CGPA trajectory modeling, and a 6-stage internship pipeline—while keeping the Cozy Desk header, XP bar, AI Assistant, and bottom tray intact (plus an optional `Classic V2.5` standalone sidebar mode if preferred).
 
 ---
 
@@ -74,14 +74,14 @@ Traditional to-do lists and productivity trackers treat work as flat, disconnect
 - **Deadline Risk Analyzer (`predictRisks` / `DeadlineRiskWidget`)**: Flags upcoming assignments, hackathons, and internship deadlines based on remaining time and completion progress.
 - **Whisper Voice-to-Note (`whisper-large-v3` via `/api/transcribe`)**: Record voice memos directly inside notes or Quick Add (`VoiceRecorderButton`) and transcribe them cleanly.
 
-### 3. 6-View Task Command Center (`TasksView`)
-- **Multiple Perspectives**: Switch across **List Matrix**, **6-Column Kanban** (`Todo`, `Doing`, `Blocked`, `Waiting`, `Completed`, `Cancelled`), **Gantt Timeline**, **Calendar Time-Blocking Grid**, **Status Board**, and **Compact Data Table**.
+### 3. 5-View Task Command Center (`TasksView`)
+- **Multiple Perspectives**: Switch across **List Matrix**, **6-Column Kanban** (`Todo`, `Doing`, `Blocked`, `Waiting`, `Completed`, `Cancelled`), **Gantt Timeline**, **Calendar Grid**, and **Compact Data Table**.
 - **Power Workflows**: Smart buckets (`Today's Focus`, `Inbox`, `Upcoming`, `Completed Log`), priority/energy filters, `BulkActionsBar`, `Cmd+K` global `CommandPalette`, and `+` Floating Action Button.
 
 ### 4. Habit & RPG Gamification Engine (`HabitsView` & `AchievementCenterView`)
 - **Full Habit Lifecycle**: Create, edit, pause, archive, duplicate, skip today, or restore habits across 10 categories with streak tracking and **Streak Freeze** tokens.
 - **365-Day GitHub-Style Consistency Heatmap (`GithubHeatmap`)**: Visualizes daily execution density across the entire year.
-- **RPG Progression & Soundscapes**: Earn **XP**, **Level Ups**, **Coins**, and unlockable badges (*Coding Beast, Consistency King, Internship Hunter, Hackathon Hero, Study Warrior, Goal Crusher, Quick Learner*), paired with procedural **Web Audio API** feedback (`soundEngine.ts`) and milestone confetti.
+- **RPG Progression & Soundscapes**: Earn **XP**, **Level Ups**, **Coins**, and unlockable badges (*First Step Architect, Deep Focus Pioneer, 7-Day Streak Warrior, Task Crusher*, plus Cozy Desk awards *First Task Completed, Deep Worker, Habit Weaver, Level 2 Achieved, Project Architect*), paired with procedural **Web Audio API** feedback (`soundEngine.ts`) and milestone confetti.
 
 ### 5. Student & Career Command Hubs
 - **Academic Hub (`SemesterDashboardView`)**: 10-point credit-weighted **CGPA calculator & target goal**, course attendance %, assignment cards with live countdowns (`CountdownTimer`), submission links, and study heatmaps.
@@ -100,7 +100,7 @@ Traditional to-do lists and productivity trackers treat work as flat, disconnect
 flowchart LR
     subgraph Client["Client Browser (Next.js 16 + React 19)"]
         UI_Desk["Cozy Cat Marker Desk\n(CatKeyboardIntro, DeskHomeBaseView, DeskModuleRoom)"]
-        UI_Studio["Inline Full Studio & Classic V2.5\n(6-View Tasks, Habits Heatmap, Academic, Career)"]
+        UI_Studio["Inline Full Studio & Classic V2.5\n(5-View Tasks, Habits Heatmap, Academic, Career)"]
         Store["Zustand State Engine\n(useMomentumStore & useAuthStore)"]
         Audio["Web Audio API\n(soundEngine & Brown Noise)"]
         Dexie[("Dexie.js IndexedDB\n(MomentumOS_IndexedDB_v2 + syncQueue)")]
@@ -359,3 +359,9 @@ npm run start
 2. Import the repository in the **[Vercel Dashboard](https://vercel.com/new)**.
 3. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `GROQ_API_KEY` under **Project Settings → Environment Variables**.
 4. Click **Deploy** — Vercel automatically detects **Next.js 16 (App Router)** and builds both static pages and `/api/ai` + `/api/transcribe` serverless routes.
+
+---
+
+## License
+
+Licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [`COPYING`](COPYING) for details.

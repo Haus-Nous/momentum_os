@@ -76,16 +76,9 @@ const mapToSupabasePayload = (table: string, record: any, userId: string) => {
 const syncToSupabase = async (table: string, action: 'upsert' | 'delete', record: any) => {
   if (!isSupabaseConfigured || typeof window === 'undefined') return;
   try {
-    const authData = localStorage.getItem('momentum_auth_storage');
-    let userId = '12e52328-6b1e-4435-87be-711e17e81b15';
-    if (authData) {
-      try {
-        const parsed = JSON.parse(authData);
-        if (parsed?.state?.currentUser?.id) {
-          userId = parsed.state.currentUser.id;
-        }
-      } catch (e) {}
-    }
+    const { data } = await supabase.auth.getUser();
+    const userId = data?.user?.id;
+    if (!userId) return;
 
     if (action === 'upsert') {
       const payload = mapToSupabasePayload(table, record, userId);
@@ -234,7 +227,15 @@ interface MomentumState {
   deleteGoal: (id: string) => void;
 
   addProject: (project: Omit<Project, 'id' | 'progressPercent'>) => void;
+  updateProject: (id: string, updates: Partial<Project>) => void;
   deleteProject: (id: string) => void;
+
+  // Compatibility helpers for Cozy Desk views
+  addXP: (amount: number, _reason?: string) => void;
+  toggleHabitCheckIn: (habitId: string, dateStr?: string) => void;
+  risks?: any[];
+  resolveRisk?: (id: string) => void;
+  addRiskPrepTasks?: (id: string) => void;
 
   // Notifications
   markNotificationRead: (id: string) => void;
@@ -1150,6 +1151,22 @@ export const useMomentumStore = create<MomentumState>()((set, get) => ({
             profile: { ...state.profile, xp: newXP, coins: newCoins, level, xpToNextLevel: xpToNext },
           };
         });
+      },
+
+      updateProject: (id, updates) => {
+        set((state) => {
+          const updatedProjects = state.projects.map((p) => (p.id === id ? { ...p, ...updates } : p));
+          saveCollectionToDexie('projects', updatedProjects);
+          return { projects: updatedProjects };
+        });
+      },
+
+      addXP: (amount) => {
+        get().awardXP(amount);
+      },
+
+      toggleHabitCheckIn: (habitId, dateStr) => {
+        get().logHabitCompletion(habitId, dateStr);
       },
 
       recalculateMomentum: () => {

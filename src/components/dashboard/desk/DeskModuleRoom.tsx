@@ -121,8 +121,12 @@ export const DeskModuleRoom: React.FC<DeskModuleRoomProps> = ({
   const momentumScore = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
   const todayIso = new Date().toISOString().split('T')[0];
 
-  // Habits scarf calculation
-  const totalHabitRows = habits.reduce((acc, h) => acc + (h.streak || h.completedDates?.length || 1), 0);
+  // Habits scarf calculation & focus minutes
+  const totalHabitRows = habits.reduce(
+    (acc, h) => acc + (h.currentStreak || (h as any).streak || Object.keys(h.completionHistory || {}).length || 0),
+    0
+  );
+  const totalLoggedFocusMins = focusSessions.reduce((acc, s) => acc + (s.durationMinutes || 0), 0);
 
   return (
     <div id="moduleRoom" className="desk-room">
@@ -364,7 +368,8 @@ export const DeskModuleRoom: React.FC<DeskModuleRoomProps> = ({
                     <ul className="space-y-2">
                       {habits.map((habit) => {
                         const isCheckedToday =
-                          habit.completedDates?.includes(todayIso) ||
+                          habit.completionHistory?.[todayIso] === 'completed' ||
+                          (habit as any).completedDates?.includes(todayIso) ||
                           (habit as any).lastCompletedDate === todayIso;
 
                         return (
@@ -389,7 +394,7 @@ export const DeskModuleRoom: React.FC<DeskModuleRoomProps> = ({
                               </button>
                               <span className="text-lg font-bold truncate">{habit.title}</span>
                               <span className="text-xs font-mono bg-white border border-[#222] px-2 py-0.5 rounded">
-                                {habit.streak || 0} DAY STREAK
+                                {habit.currentStreak ?? (habit as any).streak ?? 0} DAY STREAK
                               </span>
                             </div>
                           </li>
@@ -416,7 +421,7 @@ export const DeskModuleRoom: React.FC<DeskModuleRoomProps> = ({
                       ['XP ACCUMULATED', `${profile.xp || 0} XP`],
                       ['CURRENT STREAK', `${profile.streakDays} DAYS`],
                       ['HABITS TRACKED', `${habits.length}`],
-                      ['FOCUS SPRINT MINS', `${focusTimer?.totalFocusMinutes || 0} MIN`],
+                      ['FOCUS SPRINT MINS', `${totalLoggedFocusMins} MIN`],
                       ['SYSTEM LEVEL', `L${profile.level || 1}`],
                       ['LIFE BALANCE', 'STEADY ✦'],
                       ['ACTIVE MISSIONS', `${tasks.filter((t) => t.status !== 'completed').length}`],
@@ -434,32 +439,35 @@ export const DeskModuleRoom: React.FC<DeskModuleRoomProps> = ({
                   {/* Project Health Bars */}
                   <div className="space-y-3 pt-2">
                     <span className="font-black text-lg uppercase tracking-wider block">PROJECT HEALTH</span>
-                    {projects.map((proj) => (
-                      <div
-                        key={proj.id}
-                        className="flex items-center gap-4 p-2.5 bg-white border-3 border-[#222] rounded-lg"
-                      >
-                        <span className="font-bold text-base uppercase w-48 truncate">{proj.title}</span>
-                        <div className="flex-1 h-5 bg-[#fbf3df] border-2 border-[#222] rounded-full overflow-hidden relative">
-                          <div
-                            className="h-full bg-[#f7d55c] border-r-2 border-[#222] transition-all duration-300"
-                            style={{ width: `${proj.progress || 0}%` }}
-                          />
-                        </div>
-                        <span className="font-mono text-sm font-bold w-12 text-right">{proj.progress || 0}%</span>
-                        <button
-                          onClick={() => {
-                            const newProgress = Math.min(100, (proj.progress || 0) + 10);
-                            updateProject(proj.id, { progress: newProgress });
-                            addXP(5, 'Advanced project milestone');
-                            onToast('Project advanced! +5 XP');
-                          }}
-                          className="desk-rivet yellow text-xs py-1 px-2.5 cursor-pointer"
+                    {projects.map((proj) => {
+                      const pct = proj.progressPercent ?? (proj as any).progress ?? 0;
+                      return (
+                        <div
+                          key={proj.id}
+                          className="flex items-center gap-4 p-2.5 bg-white border-3 border-[#222] rounded-lg"
                         >
-                          +10%
-                        </button>
-                      </div>
-                    ))}
+                          <span className="font-bold text-base uppercase w-48 truncate">{proj.name || (proj as any).title}</span>
+                          <div className="flex-1 h-5 bg-[#fbf3df] border-2 border-[#222] rounded-full overflow-hidden relative">
+                            <div
+                              className="h-full bg-[#f7d55c] border-r-2 border-[#222] transition-all duration-300"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                          <span className="font-mono text-sm font-bold w-12 text-right">{pct}%</span>
+                          <button
+                            onClick={() => {
+                              const newProgress = Math.min(100, pct + 10);
+                              updateProject(proj.id, { progressPercent: newProgress });
+                              addXP(5, 'Advanced project milestone');
+                              onToast('Project advanced! +5 XP');
+                            }}
+                            className="desk-rivet yellow text-xs py-1 px-2.5 cursor-pointer"
+                          >
+                            +10%
+                          </button>
+                        </div>
+                      );
+                    })}
                     {projects.length === 0 && (
                       <p className="text-center py-4 font-bold text-gray-400 uppercase">
                         ~ No projects tracked ~
@@ -529,32 +537,35 @@ export const DeskModuleRoom: React.FC<DeskModuleRoomProps> = ({
               {/* 5. GOALS ROOM */}
               {activeRoom === 'goals' && (
                 <div className="space-y-4">
-                  {goals.map((goal) => (
-                    <div
-                      key={goal.id}
-                      className="flex items-center gap-4 p-3 bg-white border-3 border-[#222] rounded-lg"
-                    >
-                      <span className="font-bold text-lg uppercase w-56 truncate">{goal.title}</span>
-                      <div className="flex-1 h-5 bg-[#fbf3df] border-2 border-[#222] rounded-full overflow-hidden relative">
-                        <div
-                          className="h-full bg-[#ee7a5a] border-r-2 border-[#222] transition-all duration-300"
-                          style={{ width: `${goal.progress || 0}%` }}
-                        />
-                      </div>
-                      <span className="font-mono text-sm font-bold w-12 text-right">{goal.progress || 0}%</span>
-                      <button
-                        onClick={() => {
-                          const newProgress = Math.min(100, (goal.progress || 0) + 10);
-                          updateGoal(goal.id, { progress: newProgress });
-                          addXP(10, 'Advanced goal progress');
-                          onToast('Goal advanced! +10 XP');
-                        }}
-                        className="desk-rivet yellow text-xs py-1 px-2.5 cursor-pointer"
+                  {goals.map((goal) => {
+                    const pct = goal.progressPercent ?? (goal as any).progress ?? 0;
+                    return (
+                      <div
+                        key={goal.id}
+                        className="flex items-center gap-4 p-3 bg-white border-3 border-[#222] rounded-lg"
                       >
-                        +10%
-                      </button>
-                    </div>
-                  ))}
+                        <span className="font-bold text-lg uppercase w-56 truncate">{goal.title}</span>
+                        <div className="flex-1 h-5 bg-[#fbf3df] border-2 border-[#222] rounded-full overflow-hidden relative">
+                          <div
+                            className="h-full bg-[#ee7a5a] border-r-2 border-[#222] transition-all duration-300"
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                        <span className="font-mono text-sm font-bold w-12 text-right">{pct}%</span>
+                        <button
+                          onClick={() => {
+                            const newProgress = Math.min(100, pct + 10);
+                            updateGoal(goal.id, { progressPercent: newProgress });
+                            addXP(10, 'Advanced goal progress');
+                            onToast('Goal advanced! +10 XP');
+                          }}
+                          className="desk-rivet yellow text-xs py-1 px-2.5 cursor-pointer"
+                        >
+                          +10%
+                        </button>
+                      </div>
+                    );
+                  })}
                   {goals.length === 0 && (
                     <p className="text-center py-8 font-bold text-gray-400 uppercase">
                       ~ No goals configured ~
@@ -568,7 +579,7 @@ export const DeskModuleRoom: React.FC<DeskModuleRoomProps> = ({
                 <div className="space-y-3">
                   {[
                     ['First Task Completed', 'Complete at least one task on your to-do pad', doneTasks > 0],
-                    ['Deep Worker', 'Log 50 minutes of deep focus sprint', (focusTimer?.totalFocusMinutes || 0) >= 50],
+                    ['Deep Worker', 'Log 50 minutes of deep focus sprint', totalLoggedFocusMins >= 50],
                     ['Habit Weaver', 'Check in on your habits to knit your scarf', habits.length > 0],
                     ['Level 2 Achieved', 'Accumulate 100 or more XP across missions', (profile.xp || 0) >= 100],
                     ['Project Architect', 'Track and advance a project milestone', projects.length > 0],
@@ -736,7 +747,7 @@ export const DeskModuleRoom: React.FC<DeskModuleRoomProps> = ({
                   <div className="grid grid-cols-2 gap-3">
                     <div className="p-3 bg-white border-3 border-[#222] rounded-lg shadow-[3px_3px_0_#222]">
                       <span className="text-xs font-mono font-bold text-gray-500 block">TOTAL LOGGED</span>
-                      <span className="text-2xl font-black">{focusTimer?.totalFocusMinutes || 0} MINS</span>
+                      <span className="text-2xl font-black">{totalLoggedFocusMins} MINS</span>
                     </div>
                     <div className="p-3 bg-white border-3 border-[#222] rounded-lg shadow-[3px_3px_0_#222]">
                       <span className="text-xs font-mono font-bold text-gray-500 block">CYBER TREES</span>
